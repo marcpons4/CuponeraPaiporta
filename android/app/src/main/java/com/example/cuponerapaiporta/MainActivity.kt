@@ -13,6 +13,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.fontResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
+import com.example.cuponerapaiporta.ui.MainScreen
+import com.example.cuponerapaiporta.ui.components.BarraInferior
+import com.example.cuponerapaiporta.ui.components.BarraSuperior
+import com.example.cuponerapaiporta.ui.navigation.AppNavigation
 import com.example.cuponerapaiporta.ui.theme.CuponeraPaiportaTheme
 
 class MainActivity : ComponentActivity() {
@@ -21,12 +26,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             CuponeraPaiportaTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
-                }
+                MainScreen()
             }
         }
     }
