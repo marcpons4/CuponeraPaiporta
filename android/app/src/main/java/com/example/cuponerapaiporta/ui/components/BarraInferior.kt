@@ -4,6 +4,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,16 +21,22 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.cuponerapaiporta.R
+import com.example.cuponerapaiporta.ui.navigation.Screen
 
 @Composable
-fun BarraInferior(onHomeClick: () -> Unit, onComerciosClick: () -> Unit,
+fun BarraInferior(rutaActual : String?, onHomeClick: () -> Unit, onComerciosClick: () -> Unit,
                   onCuponesClick: () -> Unit, onPerfilClick: () -> Unit){
     Row(
         modifier = Modifier
@@ -39,25 +46,33 @@ fun BarraInferior(onHomeClick: () -> Unit, onComerciosClick: () -> Unit,
     ) {
         ElementoBarraInferior(
             texto = "Inicio",
-            icono = R.drawable.home_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoNormal = R.drawable.home_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoSeleccionado = R.drawable.home_24dp_e3e3e3_fill1_wght400_grad0_opsz24,
+            seleccionado = rutaActual == Screen.Home.route,
             onClick = onHomeClick,
             modifier = Modifier.weight(1f)
         )
         ElementoBarraInferior(
             texto = "Comercios",
-            icono = R.drawable.storefront_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoNormal = R.drawable.storefront_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoSeleccionado = R.drawable.storefront_24dp_e3e3e3_fill1_wght400_grad0_opsz24,
+            seleccionado = rutaActual == Screen.Comercios.route,
             onClick = onComerciosClick,
             modifier = Modifier.weight(1f)
         )
         ElementoBarraInferior(
             texto = "Cupones",
-            icono = R.drawable.local_activity_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoNormal = R.drawable.local_activity_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoSeleccionado = R.drawable.local_activity_24dp_e3e3e3_fill1_wght400_grad0_opsz24,
+            seleccionado = rutaActual == Screen.Cupones.route,
             onClick = onCuponesClick,
             modifier = Modifier.weight(1f)
         )
         ElementoBarraInferior(
             texto = "Perfil",
-            icono = R.drawable.baseline_person_24,
+            iconoNormal = R.drawable.person_24dp_e3e3e3_fill0_wght400_grad0_opsz24,
+            iconoSeleccionado = R.drawable.person_24dp_e3e3e3_fill1_wght400_grad0_opsz24,
+            seleccionado = rutaActual == Screen.Perfil.route,
             onClick = onPerfilClick,
             modifier = Modifier.weight(1f)
         )
@@ -67,34 +82,44 @@ fun BarraInferior(onHomeClick: () -> Unit, onComerciosClick: () -> Unit,
 @Composable
 fun ElementoBarraInferior(
     texto: String,
-    icono: Int,
+    iconoNormal: Int,
+    iconoSeleccionado: Int,
+    seleccionado: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    //cambiamos el icono dependiendo de si está seleccionado
+    val iconoActual = if (seleccionado) {
+        iconoSeleccionado
+    } else {
+        iconoNormal
+    }
+    //cambiamos el color del elemento
+    val colorActual = if (seleccionado) {
+        MaterialTheme.colorScheme.primary
+    } else {
+        MaterialTheme.colorScheme.onSurfaceVariant
+    }
     TextButton(
         onClick = onClick,
-        modifier = modifier
-            .height(64.dp),
-        contentPadding = androidx.compose.foundation.layout.PaddingValues(0.dp)
+        modifier = modifier.height(64.dp),
+        contentPadding = PaddingValues(0.dp)
     ) {
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-
             Icon(
-                painter = painterResource(icono),
+                painter = painterResource(iconoActual),
                 contentDescription = texto,
                 modifier = Modifier.size(26.dp),
-                tint = MaterialTheme.colorScheme.onSurface
+                tint = colorActual
             )
-
             Text(
                 text = texto,
-                fontSize = 14.sp,
                 style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurface,
+                color = colorActual,
                 textAlign = TextAlign.Center,
                 maxLines = 1
             )

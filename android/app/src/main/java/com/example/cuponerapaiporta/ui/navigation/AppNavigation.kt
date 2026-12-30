@@ -12,6 +12,7 @@ import com.example.cuponerapaiporta.ui.screens.auth.LoginScreen
 import com.example.cuponerapaiporta.ui.screens.auth.RegistroScreen
 import com.example.cuponerapaiporta.ui.screens.busqueda.BusquedaScreen
 import com.example.cuponerapaiporta.ui.screens.canje.CanjearCuponScreen
+import com.example.cuponerapaiporta.ui.screens.comercios.ComerciosScreen
 import com.example.cuponerapaiporta.ui.screens.cupones.CuponesScreen
 import com.example.cuponerapaiporta.ui.screens.detalle.DetalleCuponScreen
 import com.example.cuponerapaiporta.ui.screens.guardados.GuardadosScreen
@@ -28,7 +29,18 @@ fun AppNavigation(navController: NavHostController, modifier: Modifier){
         // -----------------------------------------
 
         composable(Screen.Home.route) {
-            HomeScreen()
+            HomeScreen(
+                onComerciosClick = {
+                    navController.navigate(Screen.Comercios.route)
+                },
+                onCuponesClick = {
+                    navController.navigate(Screen.Cupones.route)
+                }
+            )
+        }
+
+        composable(Screen.Comercios.route) {
+            ComerciosScreen()
         }
 
         composable(Screen.Cupones.route) {

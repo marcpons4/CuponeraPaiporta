@@ -41,7 +41,7 @@ fun BarraSuperior(onSearchClick: () -> Unit, onProfileClick: () -> Unit){
             Spacer(Modifier.padding(5.dp))
             Column() {
                 IconButton(onClick = onProfileClick) {
-                    Icon(painterResource(R.drawable.baseline_person_24),
+                    Icon(painterResource(R.drawable.person_24dp_e3e3e3_fill0_wght400_grad0_opsz24),
                         contentDescription = "Perfil")
                 }
             }
