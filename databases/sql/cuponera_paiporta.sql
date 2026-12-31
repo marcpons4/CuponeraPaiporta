@@ -2,7 +2,7 @@ DROP DATABASE IF EXISTS cuponera_paiporta;
 CREATE DATABASE cuponera_paiporta;
 USE cuponera_paiporta;
 
-CREATE TABLE comercios (
+CREATE TABLE comercio (
     id INT AUTO_INCREMENT PRIMARY KEY,
     wp_id BIGINT UNSIGNED NOT NULL UNIQUE,
     titulo_wp VARCHAR(255) NOT NULL,
